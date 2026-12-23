@@ -1,11 +1,11 @@
 import pytest
-from vendor_management import add_vendor, view_vendors
+import vendor_management as vm
 
 
 def test_add_vendor_with_valid_details():
     vendors = []
 
-    new_vendor = add_vendor(
+    new_vendor = vm.add_vendor(
         vendors,
         vendor_name="Festival Bites",
         food_type="Street Food",
@@ -27,7 +27,7 @@ def test_add_vendor_rejects_missing_information():
     vendors = []
 
     with pytest.raises(ValueError, match="Vendor name is required"):
-        add_vendor(
+        vm.add_vendor(
             vendors,
             vendor_name="",
             food_type="Street Food",
@@ -37,7 +37,7 @@ def test_add_vendor_rejects_missing_information():
     assert vendors == []
 
     with pytest.raises(ValueError, match="Food type is required"):
-        add_vendor(
+        vm.add_vendor(
             vendors,
             vendor_name="Festival Bites",
             food_type="",
@@ -63,7 +63,34 @@ def test_view_existing_vendors():
         }
     ]
 
-    result = view_vendors(vendors)
+    result = vm.view_vendors(vendors)
 
     assert result == vendors
     assert len(result) == 2
+
+
+def test_update_existing_vendor_food_type():
+    vendors = [
+        {
+            "vendor_id": 1,
+            "vendor_name": "Festival Bites",
+            "food_type": "Street Food",
+            "pitch_location": "North Field"
+        }
+    ]
+
+    updated_vendor = vm.update_vendor(
+        vendors,
+        vendor_id=1,
+        food_type="Burgers and Grills"
+    )
+
+    expected_vendor = {
+        "vendor_id": 1,
+        "vendor_name": "Festival Bites",
+        "food_type": "Burgers and Grills",
+        "pitch_location": "North Field"
+    }
+
+    assert updated_vendor == expected_vendor
+    assert vendors == [expected_vendor]

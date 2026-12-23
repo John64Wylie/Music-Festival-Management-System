@@ -24,3 +24,12 @@ def add_vendor(vendors, vendor_name, food_type, pitch_location):
 
 def view_vendors(vendors):
     return list(vendors)
+
+
+def update_vendor(vendors, vendor_id, food_type):
+    for vendor in vendors:
+        if vendor["vendor_id"] == vendor_id:
+            vendor["food_type"] = food_type.strip()
+            return vendor
+
+    return None
