@@ -94,3 +94,25 @@ def test_update_existing_vendor_food_type():
 
     assert updated_vendor == expected_vendor
     assert vendors == [expected_vendor]
+
+
+def test_update_nonexistent_vendor():
+    vendors = [
+        {
+            "vendor_id": 1,
+            "vendor_name": "Festival Bites",
+            "food_type": "Street Food",
+            "pitch_location": "North Field"
+        }
+    ]
+
+    original_vendors = [vendor.copy() for vendor in vendors]
+
+    with pytest.raises(ValueError, match="Vendor not found"):
+        vm.update_vendor(
+            vendors,
+            vendor_id=999,
+            food_type="Burgers and Grills"
+        )
+
+    assert vendors == original_vendors

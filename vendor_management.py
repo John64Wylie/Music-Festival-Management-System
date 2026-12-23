@@ -29,7 +29,10 @@ def view_vendors(vendors):
 def update_vendor(vendors, vendor_id, food_type):
     for vendor in vendors:
         if vendor["vendor_id"] == vendor_id:
+            if not food_type or not food_type.strip():
+                raise ValueError("Food type is required.")
+
             vendor["food_type"] = food_type.strip()
             return vendor
 
-    return None
+    raise ValueError("Vendor not found.")
