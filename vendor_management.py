@@ -1,6 +1,12 @@
 
 def add_vendor(vendors, vendor_name, food_type, pitch_location):
 
+    if not vendor_name or not vendor_name.strip():
+        raise ValueError("Vendor name is required.")
+
+    if not food_type or not food_type.strip():
+        raise ValueError("Food type is required.")
+
     next_vendor_id = max(
         (vendor["vendor_id"] for vendor in vendors),
         default=0
@@ -8,8 +14,8 @@ def add_vendor(vendors, vendor_name, food_type, pitch_location):
 
     new_vendor = {
         "vendor_id": next_vendor_id,
-        "vendor_name": vendor_name,
-        "food_type": food_type,
+        "vendor_name": vendor_name.strip(),
+        "food_type": food_type.strip(),
         "pitch_location": pitch_location
     }
 
