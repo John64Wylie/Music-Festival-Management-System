@@ -1,5 +1,5 @@
 import pytest
-from vendor_management import add_vendor
+from vendor_management import add_vendor, view_vendors
 
 
 def test_add_vendor_with_valid_details():
@@ -45,3 +45,25 @@ def test_add_vendor_rejects_missing_information():
         )
 
     assert vendors == []
+
+
+def test_view_existing_vendors():
+    vendors = [
+        {
+            "vendor_id": 1,
+            "vendor_name": "Festival Bites",
+            "food_type": "Street Food",
+            "pitch_location": "North Field"
+        },
+        {
+            "vendor_id": 2,
+            "vendor_name": "Sweet Treats",
+            "food_type": "Desserts",
+            "pitch_location": "Main Arena"
+        }
+    ]
+
+    result = view_vendors(vendors)
+
+    assert result == vendors
+    assert len(result) == 2

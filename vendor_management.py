@@ -1,5 +1,4 @@
 def add_vendor(vendors, vendor_name, food_type, pitch_location):
-
     if not vendor_name or not vendor_name.strip():
         raise ValueError("Vendor name is required.")
 
@@ -21,3 +20,7 @@ def add_vendor(vendors, vendor_name, food_type, pitch_location):
     vendors.append(new_vendor)
 
     return new_vendor
+
+
+def view_vendors(vendors):
+    return list(vendors)
