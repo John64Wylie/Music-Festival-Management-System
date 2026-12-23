@@ -1,4 +1,3 @@
-
 def add_vendor(vendors, vendor_name, food_type, pitch_location):
 
     if not vendor_name or not vendor_name.strip():
