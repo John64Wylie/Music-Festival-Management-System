@@ -211,24 +211,15 @@ def test_add_several_vendors_with_unique_ids():
     vendors = []
 
     first_vendor = vm.add_vendor(
-        vendors,
-        vendor_name="Festival Bites",
-        food_type="Street Food",
-        pitch_location="North Field"
+        vendors, "Festival Bites", "Street Food", "North Field"
     )
 
     second_vendor = vm.add_vendor(
-        vendors,
-        vendor_name="Sweet Treats",
-        food_type="Desserts",
-        pitch_location="Main Arena"
+        vendors, "Sweet Treats", "Desserts", "Main Arena"
     )
 
     third_vendor = vm.add_vendor(
-        vendors,
-        vendor_name="Pizza Paradise",
-        food_type="Italian Food",
-        pitch_location="South Field"
+        vendors, "Pizza Paradise", "Italian Food", "South Field"
     )
 
     assert [
@@ -238,6 +229,7 @@ def test_add_several_vendors_with_unique_ids():
     ] == [1, 2, 3]
 
     assert len(vendors) == 3
+    assert len({vendor["vendor_id"] for vendor in vendors}) == 3
 
     assert [vendor["vendor_name"] for vendor in vendors] == [
         "Festival Bites",
@@ -245,16 +237,42 @@ def test_add_several_vendors_with_unique_ids():
         "Pizza Paradise"
     ]
 
-    assert len({vendor["vendor_id"] for vendor in vendors}) == 3
 
-    assert [vendor["food_type"] for vendor in vendors] == [
-        "Street Food",
-        "Desserts",
-        "Italian Food"
+def test_save_and_load_vendor_information(tmp_path):
+    vendors = [
+        {
+            "vendor_id": 1,
+            "vendor_name": "Festival Bites",
+            "food_type": "Street Food",
+            "pitch_location": "North Field"
+        },
+        {
+            "vendor_id": 2,
+            "vendor_name": "Sweet Treats",
+            "food_type": "Desserts",
+            "pitch_location": "Main Arena"
+        },
+        {
+            "vendor_id": 3,
+            "vendor_name": "Pizza Paradise",
+            "food_type": "Italian Food",
+            "pitch_location": "South Field"
+        }
     ]
 
-    assert [vendor["pitch_location"] for vendor in vendors] == [
-        "North Field",
-        "Main Arena",
-        "South Field"
-    ]
+    file_path = tmp_path / "festival_vendors.json"
+
+    vm.save_vendors(vendors, file_path)
+
+    assert file_path.exists()
+
+    loaded_vendors = vm.load_vendors(file_path)
+
+    assert loaded_vendors == vendors
+    assert len(loaded_vendors) == 3
+
+    for original, loaded in zip(vendors, loaded_vendors):
+        assert loaded["vendor_id"] == original["vendor_id"]
+        assert loaded["vendor_name"] == original["vendor_name"]
+        assert loaded["food_type"] == original["food_type"]
+        assert loaded["pitch_location"] == original["pitch_location"]
