@@ -36,3 +36,13 @@ def update_vendor(vendors, vendor_id, food_type):
             return vendor
 
     raise ValueError("Vendor not found.")
+
+
+def delete_vendor(vendors, vendor_id):
+    for vendor in vendors:
+        if vendor["vendor_id"] == vendor_id:
+            deleted_vendor = vendor.copy()
+            vendors.remove(vendor)
+            return deleted_vendor
+
+    raise ValueError("Vendor not found.")

@@ -116,3 +116,26 @@ def test_update_nonexistent_vendor():
         )
 
     assert vendors == original_vendors
+
+
+def test_delete_existing_vendor():
+    vendors = [
+        {
+            "vendor_id": 1,
+            "vendor_name": "Festival Bites",
+            "food_type": "Street Food",
+            "pitch_location": "North Field"
+        }
+    ]
+
+    deleted_vendor = vm.delete_vendor(vendors, vendor_id=1)
+
+    expected_vendor = {
+        "vendor_id": 1,
+        "vendor_name": "Festival Bites",
+        "food_type": "Street Food",
+        "pitch_location": "North Field"
+    }
+
+    assert deleted_vendor == expected_vendor
+    assert vendors == []
