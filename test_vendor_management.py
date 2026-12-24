@@ -183,3 +183,17 @@ def test_view_vendors_when_none_registered(capsys):
     captured = capsys.readouterr()
 
     assert "There are no vendors currently registered." in captured.out
+
+
+def test_add_vendor_rejects_whitespace_pitch_location():
+    vendors = []
+
+    with pytest.raises(ValueError, match="Pitch location is required"):
+        vm.add_vendor(
+            vendors,
+            vendor_name="Festival Bites",
+            food_type="Street Food",
+            pitch_location="     "
+        )
+
+    assert vendors == []
