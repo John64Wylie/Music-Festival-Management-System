@@ -7,10 +7,7 @@ def test_add_vendor_with_valid_details():
     vendors = []
 
     new_vendor = vm.add_vendor(
-        vendors,
-        vendor_name="Festival Bites",
-        food_type="Street Food",
-        pitch_location="North Field"
+        vendors, "Festival Bites", "Street Food", "North Field"
     )
 
     expected_vendor = {
@@ -172,12 +169,7 @@ def test_add_vendor_rejects_whitespace_pitch_location():
     vendors = []
 
     with pytest.raises(ValueError, match="Pitch location is required"):
-        vm.add_vendor(
-            vendors,
-            vendor_name="Festival Bites",
-            food_type="Street Food",
-            pitch_location="     "
-        )
+        vm.add_vendor(vendors, "Festival Bites", "Street Food", "     ")
 
     assert vendors == []
 
@@ -237,6 +229,18 @@ def test_add_several_vendors_with_unique_ids():
         "Pizza Paradise"
     ]
 
+    assert [vendor["food_type"] for vendor in vendors] == [
+        "Street Food",
+        "Desserts",
+        "Italian Food"
+    ]
+
+    assert [vendor["pitch_location"] for vendor in vendors] == [
+        "North Field",
+        "Main Arena",
+        "South Field"
+    ]
+
 
 def test_save_and_load_vendor_information(tmp_path):
     vendors = [
@@ -276,3 +280,48 @@ def test_save_and_load_vendor_information(tmp_path):
         assert loaded["vendor_name"] == original["vendor_name"]
         assert loaded["food_type"] == original["food_type"]
         assert loaded["pitch_location"] == original["pitch_location"]
+
+
+def test_retrieve_individual_and_all_vendors():
+    vendors = [
+        {
+            "vendor_id": 1,
+            "vendor_name": "Festival Bites",
+            "food_type": "Street Food",
+            "pitch_location": "North Field"
+        },
+        {
+            "vendor_id": 2,
+            "vendor_name": "Sweet Treats",
+            "food_type": "Desserts",
+            "pitch_location": "Main Arena"
+        }
+    ]
+
+    individual_vendor = vm.get_vendor(vendors, vendor_id=1)
+    all_vendors = vm.get_all_vendors(vendors)
+
+    expected_vendor = {
+        "vendor_id": 1,
+        "vendor_name": "Festival Bites",
+        "food_type": "Street Food",
+        "pitch_location": "North Field"
+    }
+
+    assert individual_vendor == expected_vendor
+    assert all_vendors == vendors
+    assert len(all_vendors) == 2
+
+    assert all_vendors[0] == {
+        "vendor_id": 1,
+        "vendor_name": "Festival Bites",
+        "food_type": "Street Food",
+        "pitch_location": "North Field"
+    }
+
+    assert all_vendors[1] == {
+        "vendor_id": 2,
+        "vendor_name": "Sweet Treats",
+        "food_type": "Desserts",
+        "pitch_location": "Main Arena"
+    }

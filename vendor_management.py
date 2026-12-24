@@ -1,3 +1,4 @@
+
 import json
 
 
@@ -78,6 +79,18 @@ def load_vendors(filename):
             return json.load(file)
     except FileNotFoundError:
         return []
+
+
+def get_vendor(vendors, vendor_id):
+    for vendor in vendors:
+        if vendor["vendor_id"] == vendor_id:
+            return vendor.copy()
+
+    return None
+
+
+def get_all_vendors(vendors):
+    return [vendor.copy() for vendor in vendors]
 
 
 def run_menu():
