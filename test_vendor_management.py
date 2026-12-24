@@ -205,3 +205,56 @@ def test_load_vendors_when_json_file_does_not_exist(tmp_path):
 
     assert vendors == []
     assert not file_path.exists()
+
+
+def test_add_several_vendors_with_unique_ids():
+    vendors = []
+
+    first_vendor = vm.add_vendor(
+        vendors,
+        vendor_name="Festival Bites",
+        food_type="Street Food",
+        pitch_location="North Field"
+    )
+
+    second_vendor = vm.add_vendor(
+        vendors,
+        vendor_name="Sweet Treats",
+        food_type="Desserts",
+        pitch_location="Main Arena"
+    )
+
+    third_vendor = vm.add_vendor(
+        vendors,
+        vendor_name="Pizza Paradise",
+        food_type="Italian Food",
+        pitch_location="South Field"
+    )
+
+    assert [
+        first_vendor["vendor_id"],
+        second_vendor["vendor_id"],
+        third_vendor["vendor_id"]
+    ] == [1, 2, 3]
+
+    assert len(vendors) == 3
+
+    assert [vendor["vendor_name"] for vendor in vendors] == [
+        "Festival Bites",
+        "Sweet Treats",
+        "Pizza Paradise"
+    ]
+
+    assert len({vendor["vendor_id"] for vendor in vendors}) == 3
+
+    assert [vendor["food_type"] for vendor in vendors] == [
+        "Street Food",
+        "Desserts",
+        "Italian Food"
+    ]
+
+    assert [vendor["pitch_location"] for vendor in vendors] == [
+        "North Field",
+        "Main Arena",
+        "South Field"
+    ]
