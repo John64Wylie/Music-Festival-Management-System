@@ -26,6 +26,19 @@ def view_vendors(vendors):
     return list(vendors)
 
 
+def display_vendors(vendors):
+    if not vendors:
+        print("There are no vendors currently registered.")
+        return
+
+    for vendor in vendors:
+        print(f"Vendor ID: {vendor['vendor_id']}")
+        print(f"Vendor Name: {vendor['vendor_name']}")
+        print(f"Food Type: {vendor['food_type']}")
+        print(f"Pitch Location: {vendor['pitch_location']}")
+        print()
+
+
 def update_vendor(vendors, vendor_id, food_type):
     for vendor in vendors:
         if vendor["vendor_id"] == vendor_id:

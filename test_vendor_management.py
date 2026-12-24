@@ -173,3 +173,13 @@ def test_menu_rejects_invalid_choice(monkeypatch, capsys):
 
     assert "Invalid choice" in captured.out
     assert "Exiting Vendor Management" in captured.out
+
+
+def test_view_vendors_when_none_registered(capsys):
+    vendors = []
+
+    vm.display_vendors(vendors)
+
+    captured = capsys.readouterr()
+
+    assert "There are no vendors currently registered." in captured.out
