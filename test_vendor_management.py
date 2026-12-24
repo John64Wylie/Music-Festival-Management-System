@@ -139,3 +139,21 @@ def test_delete_existing_vendor():
 
     assert deleted_vendor == expected_vendor
     assert vendors == []
+
+
+def test_delete_nonexistent_vendor():
+    vendors = [
+        {
+            "vendor_id": 1,
+            "vendor_name": "Festival Bites",
+            "food_type": "Street Food",
+            "pitch_location": "North Field"
+        }
+    ]
+
+    original_vendors = [vendor.copy() for vendor in vendors]
+
+    with pytest.raises(ValueError, match="Vendor not found"):
+        vm.delete_vendor(vendors, vendor_id=999)
+
+    assert vendors == original_vendors
