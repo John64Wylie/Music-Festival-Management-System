@@ -157,3 +157,19 @@ def test_delete_nonexistent_vendor():
         vm.delete_vendor(vendors, vendor_id=999)
 
     assert vendors == original_vendors
+
+
+def test_menu_rejects_invalid_choice(monkeypatch, capsys):
+    user_inputs = iter(["9", "0"])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda prompt: next(user_inputs)
+    )
+
+    vm.run_menu()
+
+    captured = capsys.readouterr()
+
+    assert "Invalid choice" in captured.out
+    assert "Exiting Vendor Management" in captured.out

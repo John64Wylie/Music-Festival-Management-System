@@ -46,3 +46,25 @@ def delete_vendor(vendors, vendor_id):
             return deleted_vendor
 
     raise ValueError("Vendor not found.")
+
+
+def run_menu():
+    while True:
+        print("\nMusic Festival Vendor Management")
+        print("1. Add vendor")
+        print("2. View vendors")
+        print("3. Update vendor")
+        print("4. Delete vendor")
+        print("0. Exit")
+
+        choice = input("Enter your choice: ").strip()
+
+        if choice == "0":
+            print("Exiting Vendor Management.")
+            break
+
+        if choice not in ["1", "2", "3", "4"]:
+            print("Invalid choice. Please select a valid option.")
+            continue
+
+        print("This option is not available yet.")
