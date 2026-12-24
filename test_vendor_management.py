@@ -1,5 +1,6 @@
 import pytest
 import vendor_management as vm
+import json
 
 
 def test_add_vendor_with_valid_details():
@@ -197,3 +198,17 @@ def test_add_vendor_rejects_whitespace_pitch_location():
         )
 
     assert vendors == []
+
+
+def test_save_empty_vendor_list(tmp_path):
+    vendors = []
+    file_path = tmp_path / "vendors.json"
+
+    vm.save_vendors(vendors, file_path)
+
+    assert file_path.exists()
+
+    with open(file_path, "r", encoding="utf-8") as file:
+        saved_vendors = json.load(file)
+
+    assert saved_vendors == []

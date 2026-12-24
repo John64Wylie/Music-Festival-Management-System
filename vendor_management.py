@@ -1,3 +1,6 @@
+import json
+
+
 def add_vendor(vendors, vendor_name, food_type, pitch_location):
     if not vendor_name or not vendor_name.strip():
         raise ValueError("Vendor name is required.")
@@ -62,6 +65,11 @@ def delete_vendor(vendors, vendor_id):
             return deleted_vendor
 
     raise ValueError("Vendor not found.")
+
+
+def save_vendors(vendors, filename):
+    with open(filename, "w", encoding="utf-8") as file:
+        json.dump(vendors, file, indent=4)
 
 
 def run_menu():
