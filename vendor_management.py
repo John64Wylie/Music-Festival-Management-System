@@ -72,6 +72,14 @@ def save_vendors(vendors, filename):
         json.dump(vendors, file, indent=4)
 
 
+def load_vendors(filename):
+    try:
+        with open(filename, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return []
+
+
 def run_menu():
     while True:
         print("\nMusic Festival Vendor Management")

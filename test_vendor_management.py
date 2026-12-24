@@ -28,22 +28,12 @@ def test_add_vendor_rejects_missing_information():
     vendors = []
 
     with pytest.raises(ValueError, match="Vendor name is required"):
-        vm.add_vendor(
-            vendors,
-            vendor_name="",
-            food_type="Street Food",
-            pitch_location="North Field"
-        )
+        vm.add_vendor(vendors, "", "Street Food", "North Field")
 
     assert vendors == []
 
     with pytest.raises(ValueError, match="Food type is required"):
-        vm.add_vendor(
-            vendors,
-            vendor_name="Festival Bites",
-            food_type="",
-            pitch_location="North Field"
-        )
+        vm.add_vendor(vendors, "Festival Bites", "", "North Field")
 
     assert vendors == []
 
@@ -81,9 +71,7 @@ def test_update_existing_vendor_food_type():
     ]
 
     updated_vendor = vm.update_vendor(
-        vendors,
-        vendor_id=1,
-        food_type="Burgers and Grills"
+        vendors, vendor_id=1, food_type="Burgers and Grills"
     )
 
     expected_vendor = {
@@ -110,11 +98,7 @@ def test_update_nonexistent_vendor():
     original_vendors = [vendor.copy() for vendor in vendors]
 
     with pytest.raises(ValueError, match="Vendor not found"):
-        vm.update_vendor(
-            vendors,
-            vendor_id=999,
-            food_type="Burgers and Grills"
-        )
+        vm.update_vendor(vendors, vendor_id=999, food_type="Burgers")
 
     assert vendors == original_vendors
 
@@ -131,14 +115,12 @@ def test_delete_existing_vendor():
 
     deleted_vendor = vm.delete_vendor(vendors, vendor_id=1)
 
-    expected_vendor = {
+    assert deleted_vendor == {
         "vendor_id": 1,
         "vendor_name": "Festival Bites",
         "food_type": "Street Food",
         "pitch_location": "North Field"
     }
-
-    assert deleted_vendor == expected_vendor
     assert vendors == []
 
 
@@ -212,3 +194,14 @@ def test_save_empty_vendor_list(tmp_path):
         saved_vendors = json.load(file)
 
     assert saved_vendors == []
+
+
+def test_load_vendors_when_json_file_does_not_exist(tmp_path):
+    file_path = tmp_path / "missing_vendors.json"
+
+    assert not file_path.exists()
+
+    vendors = vm.load_vendors(file_path)
+
+    assert vendors == []
+    assert not file_path.exists()
