@@ -1,7 +1,6 @@
+import json
 import pytest
 import vendor_management as vm
-import json
-
 
 def test_add_vendor_with_valid_details():
     vendors = []
@@ -20,7 +19,6 @@ def test_add_vendor_with_valid_details():
     assert new_vendor == expected_vendor
     assert vendors == [expected_vendor]
 
-
 def test_add_vendor_rejects_missing_information():
     vendors = []
 
@@ -33,7 +31,6 @@ def test_add_vendor_rejects_missing_information():
         vm.add_vendor(vendors, "Festival Bites", "", "North Field")
 
     assert vendors == []
-
 
 def test_view_existing_vendors():
     vendors = [
@@ -55,7 +52,6 @@ def test_view_existing_vendors():
 
     assert result == vendors
     assert len(result) == 2
-
 
 def test_update_existing_vendor_food_type():
     vendors = [
@@ -81,7 +77,6 @@ def test_update_existing_vendor_food_type():
     assert updated_vendor == expected_vendor
     assert vendors == [expected_vendor]
 
-
 def test_update_nonexistent_vendor():
     vendors = [
         {
@@ -98,7 +93,6 @@ def test_update_nonexistent_vendor():
         vm.update_vendor(vendors, vendor_id=999, food_type="Burgers")
 
     assert vendors == original_vendors
-
 
 def test_delete_existing_vendor():
     vendors = [
@@ -118,8 +112,8 @@ def test_delete_existing_vendor():
         "food_type": "Street Food",
         "pitch_location": "North Field"
     }
-    assert vendors == []
 
+    assert vendors == []
 
 def test_delete_nonexistent_vendor():
     vendors = [
@@ -138,8 +132,7 @@ def test_delete_nonexistent_vendor():
 
     assert vendors == original_vendors
 
-
-def test_menu_rejects_invalid_choice(monkeypatch, capsys):
+def test_menu_rejects_invalid_choice(monkeypatch, capsys, tmp_path):
     user_inputs = iter(["9", "0"])
 
     monkeypatch.setattr(
@@ -147,7 +140,7 @@ def test_menu_rejects_invalid_choice(monkeypatch, capsys):
         lambda prompt: next(user_inputs)
     )
 
-    vm.run_menu()
+    vm.run_menu(vendors=[], filename=tmp_path / "vendors.json")
 
     captured = capsys.readouterr()
 
@@ -156,9 +149,7 @@ def test_menu_rejects_invalid_choice(monkeypatch, capsys):
 
 
 def test_view_vendors_when_none_registered(capsys):
-    vendors = []
-
-    vm.display_vendors(vendors)
+    vm.display_vendors([])
 
     captured = capsys.readouterr()
 
@@ -169,10 +160,14 @@ def test_add_vendor_rejects_whitespace_pitch_location():
     vendors = []
 
     with pytest.raises(ValueError, match="Pitch location is required"):
-        vm.add_vendor(vendors, "Festival Bites", "Street Food", "     ")
+        vm.add_vendor(
+            vendors,
+            "Festival Bites",
+            "Street Food",
+            "     "
+        )
 
     assert vendors == []
-
 
 def test_save_empty_vendor_list(tmp_path):
     vendors = []
@@ -182,11 +177,10 @@ def test_save_empty_vendor_list(tmp_path):
 
     assert file_path.exists()
 
-    with open(file_path, "r", encoding="utf-8") as file:
+    with file_path.open("r", encoding="utf-8") as file:
         saved_vendors = json.load(file)
 
     assert saved_vendors == []
-
 
 def test_load_vendors_when_json_file_does_not_exist(tmp_path):
     file_path = tmp_path / "missing_vendors.json"
@@ -197,7 +191,6 @@ def test_load_vendors_when_json_file_does_not_exist(tmp_path):
 
     assert vendors == []
     assert not file_path.exists()
-
 
 def test_add_several_vendors_with_unique_ids():
     vendors = []
@@ -221,6 +214,7 @@ def test_add_several_vendors_with_unique_ids():
     ] == [1, 2, 3]
 
     assert len(vendors) == 3
+
     assert len({vendor["vendor_id"] for vendor in vendors}) == 3
 
     assert [vendor["vendor_name"] for vendor in vendors] == [
@@ -240,7 +234,6 @@ def test_add_several_vendors_with_unique_ids():
         "Main Arena",
         "South Field"
     ]
-
 
 def test_save_and_load_vendor_information(tmp_path):
     vendors = [
@@ -312,12 +305,7 @@ def test_retrieve_individual_and_all_vendors():
     assert all_vendors == vendors
     assert len(all_vendors) == 2
 
-    assert all_vendors[0] == {
-        "vendor_id": 1,
-        "vendor_name": "Festival Bites",
-        "food_type": "Street Food",
-        "pitch_location": "North Field"
-    }
+    assert all_vendors[0] == expected_vendor
 
     assert all_vendors[1] == {
         "vendor_id": 2,
